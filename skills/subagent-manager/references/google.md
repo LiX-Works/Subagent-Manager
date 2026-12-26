@@ -22,7 +22,7 @@ From the Skill directory, point to an existing UTF-8 prompt and an approved work
     -Model 'gemini-3.8-flash-high' -Effort high -DryRun
 ```
 
-Remove `-DryRun` to execute an authorized task. The output directory must be new or empty; existing results are not overwritten. The default timeout is 180 seconds; adjust `-TimeoutSeconds` to the task rather than imposing one universal limit. The wrapper limits prompt length to its Windows argument budget, so put substantial evidence in accessible files and use precise paths instead of an oversized inline prompt. Inspect generated code before executing it.
+Remove `-DryRun` to execute an authorized task. Use filesystem paths. Relative paths resolve from the current PowerShell location, including after `Set-Location`. Choose a new or empty output directory. The default timeout is 180 seconds; adjust `-TimeoutSeconds` to the task rather than imposing one universal limit. The wrapper limits prompt length to its Windows argument budget, so put substantial evidence in accessible files and use precise paths instead of an oversized inline prompt. Inspect generated code before executing it.
 
 The wrapper saves the final reply and a limited result summary. Keep both private. A summary cannot reconstruct every tool event. Successful process execution is not acceptance of the answer. For authorized editing, `-Mode accept-edits` is available; the lead agent still coordinates file ownership and checks the changes.
 

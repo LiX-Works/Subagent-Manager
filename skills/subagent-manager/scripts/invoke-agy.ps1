@@ -16,10 +16,21 @@ $ErrorActionPreference = 'Stop'
 $agentCommand = Get-Command -Name $Executable -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if (!$agentCommand) { throw 'AGY executable not found; use -Executable or add it to PATH. No installation or login attempted.' }
 $agentExe = $agentCommand.Source
-$inputPath = (Resolve-Path -LiteralPath $PromptFile).Path
-$workPath = (Resolve-Path -LiteralPath $Workspace).Path
+$promptInfo = Resolve-Path -LiteralPath $PromptFile
+$workInfo = Resolve-Path -LiteralPath $Workspace
+# Resolve all three paths against the caller's PowerShell location, even after Set-Location.
+$provider = $null
+$drive = $null
+$outputPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(
+    $OutputDirectory, [ref]$provider, [ref]$drive
+)
+if ($provider.Name -ne 'FileSystem' -or $promptInfo.Provider.Name -ne 'FileSystem' -or $workInfo.Provider.Name -ne 'FileSystem') {
+    throw 'Prompt, workspace and output paths must use the file system.'
+}
+$inputPath = $promptInfo.ProviderPath
+$workPath = $workInfo.ProviderPath
 if (!(Test-Path -LiteralPath $workPath -PathType Container)) { throw 'Workspace must be an existing task directory.' }
-$outputPath = [IO.Path]::GetFullPath($OutputDirectory)
+
 if ((Test-Path -LiteralPath $outputPath) -and (!(Test-Path -LiteralPath $outputPath -PathType Container) -or @(Get-ChildItem -LiteralPath $outputPath -Force).Count -gt 0)) { throw 'Output directory must be new or empty. Existing results will not be overwritten.' }
 $promptText = [IO.File]::ReadAllText($inputPath,[Text.Encoding]::UTF8)
 if ([string]::IsNullOrWhiteSpace($promptText)) { throw 'Empty prompt.' }
