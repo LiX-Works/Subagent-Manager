@@ -20,7 +20,7 @@ An interrupt cannot undo completed actions. Stop only owned work within the user
 ## Accept or repair
 
 1. Match actual outputs to the latest request. Separate completed, unintegrated, missing, blocked and uncertain parts. Reconcile identifiers, exclusions and duplicates. Equal counts can conceal a substituted record.
-2. Check the saved artifact or resulting state. Verify consequential claims against original sources or a focused reproduction. For a mechanical batch, check every record against the agreed transformation and isolate exceptions.
+2. Check the saved artifact or resulting state. Verify consequential claims against original sources or a focused reproduction. For research, select the [checks that can change the conclusion](scientific-verification.md#choose-checks-by-deliverable). For a mechanical batch, check every record against the agreed transformation and isolate exceptions.
 3. Repair the smallest affected part with the owner or take over directly. Keep verified work unless changed inputs invalidate it. For essential source failures, try other authorized routes, such as an available search tool or the optional `agent-search-booster` skill. Report the specific access gap if full evidence remains unavailable.
 4. Check the integrated result separately. Reconcile units, versions, references and conclusions. Verify every required output, including work retained by the lead. Confirm that no stale writer can change an accepted artifact.
 

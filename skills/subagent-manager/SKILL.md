@@ -5,7 +5,7 @@ description: Plan substantial Codex tasks, decide when to delegate, brief native
 
 # Subagent Manager
 
-**Rule version: `2026-12-26.3`**
+**Rule version: `2026-12-26.4`**
 
 When using this skill on a new turn, after a pause or after context compaction, check the version once. Reuse matching instructions still in context. Reload changed or missing instructions and the relevant references. Preserve user decisions and verified progress. Bump this marker when operative rules change.
 
@@ -46,4 +46,4 @@ Use one native model across roles by default. The reference profile selects **GP
 
 The lead checks coverage against the latest request, inspects artifacts and verifies consequential claims. Resolve disagreements with original evidence or a focused reproduction. Repair omissions or report specific gaps. A completion message or consensus alone cannot establish correctness.
 
-For essential source failures, try authorized routes and return acquisition gaps to the lead. Missing access cannot establish that evidence is absent. See [experience](references/experience.md) for dated observations and their limits.
+Apply [scientific verification](references/scientific-verification.md) to literature, derivations, simulations, data, figures and manuscripts. For essential source failures, try authorized routes and return acquisition gaps to the lead. Missing access cannot establish that evidence is absent. See [experience](references/experience.md) for dated observations and their limits.
