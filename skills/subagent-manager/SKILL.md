@@ -1,62 +1,45 @@
 ---
 name: subagent-manager
-description: Coordinate Codex subagents and external CLI specialists, choose models and context handoffs, assign file ownership, resume interrupted delegated work, verify deliverables, and manage optional specialist handoffs. Use for delegated research, material processing, coding, video analysis, and delegation-rule maintenance when coordination improves the task.
+description: Plan substantial Codex tasks, decide when to delegate, brief native subagents, supervise parallel work and verify the result. Use before creating a subagent, requesting independent review or resuming interrupted work. Keep routine standalone edits with the lead.
 ---
 
 # Subagent Manager
 
-**Rule version: `2026-12-26.1`**
+**Rule version: `2026-12-26.2`**
 
-When using this Skill in a new user turn, or resuming after interruption or context compaction, check only its current version header against the version last fully loaded in this conversation. A match with usable instructions needs no full reread; do not check before every tool call. If the version differs, is unknown, or needed rules are no longer available, read this file in full and the references needed for the active task to refresh Skill rules, then retain the loaded version in the working context. Preserve user decisions, evidence, completed work, and artifacts.
+When using this skill on a new turn, after a pause or after context compaction, check the version once. Reuse matching instructions still in context. Reload changed or missing instructions and the relevant references. Preserve user decisions and verified progress. Bump this marker when operative rules change.
 
-Bump this marker when operative instructions in this file or its references change. This check applies once the Skill is selected; it does not activate an otherwise unselected Skill.
+Keep the user's lead model, working mode and global settings. Use the user's language in conversation and the requested language for deliverables. Respect requests for solo work or specific delegates within the current permissions. Delegating work never grants additional authority.
 
-The lead agent owns the user goal, coordination, and final delivery. Delegate when independent work, useful parallelism, specialized tools, or substantive review offers a practical benefit. Existing user authorization permits suitable delegation without asking each time; it does not expand the task or override runtime constraints. Later explicit user instructions supersede earlier tentative preferences.
+## When to delegate
 
-## Language
+Give a worker a bounded assignment when the result will justify the cost of briefing, waiting, checking and integrating. Look for a concrete benefit.
 
-Use the user's language for user-facing replies and progress updates. Follow the requested language for deliverables. Preserve code, tool names, parameters, paths, and identifiers verbatim. These English instructions do not require English conversation.
+- Independent work can overlap and save meaningful time.
+- A fresh analysis or a critical review could change a consequential decision.
+- Another context can absorb large logs, documents or code while preserving the exact locations of the evidence.
+- One owner can take a substantial phase through delivery and verification.
 
-## Routing
+Handle short lookups, routine changes and tightly coupled steps directly. Keep related actions together. Decide separately whether to delegate and whether to run assignments simultaneously. Stagger demanding work when a shared interruption would be costly. A fresh review can run later. See [delegation and ownership](references/delegation.md).
 
-The reference profile uses GPT-6.1 Sol Ultra for the lead. Adapt model choices to the user's actual environment; do not change the lead model or global configuration to implement this skill.
+## Configure each subagent
 
-| Delegate | Suitable work | Default and reference |
-|---|---|---|
-| GPT-6.1 Sol | Independent complex analysis, implementation, substantive verification, and review | Prefer `fork_turns: "all"` when the intended configuration matches the lead; [native models](references/native-models.md) |
-| GPT-6 Luna | Routine extraction, organization, statistics, code location, bounded edits, and readily checked work | Usually `max`, with explicit model/effort and a sufficient `none` handoff; [native models](references/native-models.md) |
-| GPT-6 Astra | Selective expert consultation, independent review, difficult execution, or useful cross-model comparison | Primarily `max`, `xhigh` when appropriate; sufficient `none` context when independent selection requires it; [delegation](references/delegation.md) |
-| Gemini through Antigravity CLI (AGY) | Explicitly requested media analysis | [Video workflow](references/google.md) |
-| Grok CLI | Explicitly requested research into original posts and public sources | [Source checks](references/grok.md) |
+Use one native model across roles by default. The reference profile selects **GPT-6.3 Astra** (`gpt-6.3-astra`). Follow an explicit user choice or an intentionally configured alternative. Choose effort for the hardest judgment in the assignment, independently of the lead's effort.
 
-Start with native capabilities. Follow [external specialist boundaries](references/external-agents.md) before sending anything to a separate provider. Keep routine reading, classification and drafting with the lead or a suitable native worker. A difficult task can go directly to a capable delegate.
+| Effort | Decision rule |
+|---|---|
+| `medium` | A mechanical batch with fixed rules and complete checks. Flag exceptions for review. |
+| `xhigh` | Default for programming, research, analysis and interpretation, including matching claims to sources. |
+| `max` | Difficult implementations, complex research, consequential decisions or a review that could overturn a conclusion. Prefer this level when the choice between the upper two levels is unclear. |
 
-## Model and context selection
+- Use a fresh context with explicit model and effort when the interface permits. Inherit history only when useful and compatible with the selected settings. Keep long-running modes such as Ultra or Persistent with the lead by default.
+- Respect the configured service tier. Never enable a faster or billable tier on someone else's behalf without authorization. Check [native settings](references/native-models.md) for inheritance, strict Fast preferences and unavailable combinations.
+- Prefer native tools. Use [external specialists](references/external-agents.md) only on explicit request. Skip automatic usage monitoring. Keep accounts, credentials and billing unchanged.
 
-- Deliberate `all` inheritance is an exception to explicit model/effort arguments. Where the interface requires full-history forks to inherit both settings, omit incompatible overrides and state the intended inheritance. Do not avoid `all` solely to reduce raw token counts; cache hits are not guaranteed.
-- For independently configured native agents and external CLIs, explicitly set the model and supported effort in the actual call. Naming a model in `message` is not configuration. Report an unavailable combination rather than silently substituting another one.
-- `none` omits parent conversation history, not system instructions, tools, environment information, or file access. Supply the background needed for the assignment. Important Astra consultation may require substantial phase-specific source material, decisions, prior attempts, and unresolved questions beyond a short summary.
-- If an interface explicitly supports numeric history limits together with independent selection, a sufficiently large supported limit may be considered for relevant phase history. Do not assume a number equals `all`, count it as task executions, or pass unsupported values. Small numeric forks are not the routine default.
-- Available history may already be compacted; later parent messages require explicit updates. Treat encrypted reasoning as system-managed state, not an ordinary handoff document or guaranteed full transfer.
-- Briefly identify the responsibility and requested or inherited settings. Check actual metadata when available and material; distinguish requests from verified settings. Reuse a confirmed configuration for follow-ups.
+## Supervise and accept
 
-## Handoff and execution
+Use [handoff and recovery guidance](references/delegation.md#supply-sufficient-context) to brief each worker. Give writers disjoint scope, including the lead. One operator controls each live session. Reuse a suitable owner for follow-ups and supply corrections that arrived after the assignment began.
 
-- Scale the message to the assignment: goal, current stage and confirmed decisions, necessary inputs, evidence versus assumptions, writable scope, expected result, and completion criteria where relevant. Provide source paths or excerpts rather than making the delegate reconstruct the project. Short self-contained work can use short instructions; there is no fixed word count or compulsory form. Read [delegation](references/delegation.md) for substantive consultation or shared-file work.
-- Allow delegates to question assumptions. If key context is missing, they should read assigned materials first, then tell the lead what is missing. The lead handles ordinary clarification; genuinely new authorization or consequential user choices remain with the user.
-- Assign files or modules before concurrent editing, and have the lead respect the same ownership. Independent outputs can share a project directory. Serialize changes to shared files; use a copy or worktree when isolation materially helps, not for every task. A task name or textual read-only request is not a filesystem sandbox. One live Origin session has one writing executor.
-- Reuse a delegate for useful related follow-ups. State new evidence, changed requirements, and results to preserve. Do not replay completed writes or rebuild artifacts merely because another message arrived. A completed turn and an accepted overall assignment are different.
-- On resumption, check whether the previous delegate can continue; reuse it where possible, otherwise preserve available records and artifacts and reassign only unfinished work. Follow [recovery](references/delegation.md#resume-interrupted-work) without requiring the interruption cause.
-- Native agents use capabilities actually exposed in their session. External CLIs have separate contexts and integrations; they do not automatically inherit Codex's Skills, MCPs, search tools, or credentials. Use an identified authorized workspace and suitable runtime limits, without mixing projects or bypassing permissions.
-- The lead checks delivered files, coverage, evidence, and relevant behavior proportionally to the task. A success flag, fluent answer, or stronger model name does not establish correctness. Preserve specialist results and uncertainty without repeating all their work or requiring a second reviewer every time. Resolve real disagreements with sources or focused checks.
-- Inspect uncertain outcomes before retrying. Narrow a task, add context, reuse the agent, or take over as useful. Avoid indefinite retries, duplicate names, and overlapping writes. Prefer an in-place update or complete file replacement over separate deletion and recreation calls.
-- Coordinate one level by default; nesting is allowed when it has a concrete benefit. Apply selection, handoff, ownership, and runtime rules at every level. Ultra is not required for delegation and does not guarantee that a child will delegate.
-- Native spawning and external CLI calls do not require a new user-facing app chat. Create a separate app task only when the user asks.
+After an interruption, check saved results, running work and pending effects. Resume only the missing parts. The lead verifies scope, source evidence, actual artifacts and important behavior. Resolve disagreements with an original passage or a focused reproduction. Report specific gaps instead of treating an agent's completion message as proof.
 
-## Usage and maintenance
-
-Use only authorized free or subscription-included capacity. Do not enable metered APIs, overage, automatic recharge, credential copying, or account rotation to bypass limits. Report missing tools or dependencies with the affected stage and minimum preparation while independent authorized work continues.
-
-Skip automatic quota monitoring. The [optional usage ledger](references/grok-budget.md) is available if explicitly requested. An actual service rejection still affects availability.
-
-Load only the reference needed for the selected route. Use [experience.md](references/experience.md) for validation boundaries and reusable observations. Record new experience only within an authorized task location, without changing global memory or unrelated Skills. Historical entries are not current policy. When available, use the companion `agent-search-booster` skill for search acquisition and its GitHub access guidance; otherwise use available authorized tools. Do not duplicate its tool catalog here.
+For essential source failures, try authorized routes and return acquisition gaps to the lead. Missing access cannot establish that evidence is absent. See [experience](references/experience.md) for dated observations and their limits.

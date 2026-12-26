@@ -1,22 +1,24 @@
-# Expert consultation, handoff, and delivery
+# Assign useful responsibilities
 
-Updated 2026-10-14. Delegate for independent delivery, useful parallelism, focused context, or substantive scrutiny. The user chooses the lead model; another agent is not automatically a capability upgrade.
+## Select the kind of help
 
-## Responsibilities
-
-| Responsibility | Suitable situation | Deliverable |
+| Responsibility | What to provide | What should come back |
 |---|---|---|
-| Expert Consultation | The executor can proceed but needs a route choice, assumption check, difficult analysis, or correction | Recommendations, evidence, important conditions, unresolved questions, and a practical next step |
-| Task Execution | A difficult bounded portion can be handed over end to end | A directly usable implementation, derivation, analysis, or other result |
-| Independent Review | Existing work has a substantive risk or verification gap worth checking | Specific findings, evidence, impact, and necessary corrections |
+| Execution | Agreed method, input set, writable scope and checks | Usable artifacts, actual checks, exceptions and unfinished work |
+| Consultation | An unresolved decision, the available options and relevant constraints | A recommendation, evidence, alternatives and what would change the decision |
+| Independent analysis | A neutral question, original data, conditions and material counterevidence | A fresh conclusion, uncertainty and a test that distinguishes plausible alternatives |
+| Critical review | An existing claim, patch or draft and the original requirements | Reproducible findings with locations and impact, or a precise account of checks that found no issue |
 
-These are responsibilities, not built-in tools or vendor-specific modes. Consultation is not automatically Astra work. Follow [native-models.md](native-models.md); Astra remains primarily Max with Xhigh where appropriate for all three roles.
+For an independent judgment, choose a fresh context and omit the lead's preferred answer. Someone who has seen that answer can still critique it. Describe that work as review. Changing models alone does not create independent evidence. Choose [native settings](native-models.md) by the decision involved.
 
-## When consultation helps
+## Partition work and choose timing
 
-Consider unresolved assumptions, plausible competing routes, conflicting evidence, consequences of a wrong direction, repeated stalls, and whether the result is directly checkable. Length, file count, importance, or an upcoming release alone does not require consultation. For unfamiliar work affecting substantial later decisions, obtain source material and choose direct progress, independent consultation, or complete handoff according to benefit.
+- Prioritize work that unlocks the next decision. Resolve a shared ambiguity once before splitting dependent calculations. Avoid assigning the same question to several workers without a specific reason.
+- Split on natural boundaries such as source sets, hypotheses, modules or independent checks. Give each part an owner and a usable endpoint. If one phase repeatedly returns for advice, consider assigning the whole phase to a capable worker.
+- Separate large intermediate material from the lead's working context. Ask for record IDs, exact source locations and the evidence needed for each conclusion. Keep bulky extracts in authorized task files when useful.
+- Before starting another branch, weigh the time saved against the cost of restoring several paused branches. Include nested work. Prefer modest concurrency and verifiable intermediate results. Leave slots unused when overlap adds little.
 
-Suitable difficult work can be handed over immediately. Do not require another model to fail first, impose opening or final consultations on every task, or invent parallel work for tightly coupled sequential steps. Short or sequential assignments can still benefit when handoff costs are justified.
+For example, while the lead reviews a proposed algorithm, a worker can examine test failures and return a minimal failing input. A separate reviewer can later evaluate the original specification without seeing the proposed fix. A single error message already in view rarely justifies a handoff.
 
 ## Supply sufficient context
 
@@ -24,7 +26,7 @@ Scale the message to the assignment, without a compulsory form or word count. In
 
 - The original user goal, current phase, confirmed decisions, and specific question or work to resolve.
 - Necessary source paths or excerpts, actual failures, and verifiable evidence. Distinguish observed facts, assumptions, and the lead's proposal.
-- Relevant methods already tried, their outcomes, and reasons for rejecting alternatives, particularly for Astra consultation without inherited conversation history.
+- Relevant methods already tried, their outcomes, and reasons for rejecting alternatives, especially for a consultation without shared history.
 - File/module ownership, applicable authorization, the expected result, and meaningful completion criteria.
 
 A short factual check may need only a few sentences. A major judgment may need substantial original phase material. Let the delegate read necessary files instead of copying an entire project, but do not replace essential evidence with only a summary of the lead's view. Do not provide or request hidden chain-of-thought; encrypted reasoning is not an ordinary handoff document.
@@ -37,7 +39,7 @@ When key context is missing, the delegate should read assigned materials first a
 
 Agents may share a working directory and immediately see each other's edits. Task names do not reserve files, and a textual read-only request is not an operating-system sandbox.
 
-Assign non-overlapping files/modules before concurrent editing. The lead observes the same ownership. Independent output files can share a project; reconcile them before updating a shared database or final document. Serialize edits to genuinely shared files. Use a copy or worktree when isolation materially helps, not universally. One live Origin session has one writing executor.
+Assign non-overlapping files/modules before concurrent editing. The lead observes the same ownership. Independent output files can share a project; reconcile them before updating a shared database or final document. Serialize edits to genuinely shared files. Use a copy or worktree when isolation materially helps, not universally. Give each live application session one operator.
 
 Keep work within the user's task and existing authorization. External CLIs have separately configured contexts and integrations; identify their directory and execution restrictions rather than assuming the native agent environment. Textual scope, plan mode, or a sandbox label does not prove a specific file restriction is enforced.
 
@@ -62,8 +64,6 @@ Use observable current state; the interruption cause need not be known. First re
 
 Retained history does not prove runtime availability; a successful call does not prove complete context retention. For long work, reuse an existing checkpoint where useful, identify authoritative current state, and mark obsolete state as superseded. Keep recovery records proportional: no mandatory new log, full transcript copy, or file duplication for every pause.
 
-## Nested work and evidence
+## Further delegation
 
-Coordinate one level by default. Nesting is allowed when it has concrete value; specify responsibilities and apply selection, context, ownership, permission, and acceptance rules at each level. Ultra is not required and does not guarantee more active child delegation.
-
-Keep reusable dated observations in [experience.md](experience.md), not universal model rankings, fixed optimal consultation counts, or unsupported Ultra-versus-Max budget claims. Optional [third-party consultation guidance](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool), [cost/quality discussion](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence), and [routing practice](https://arize.com/blog/how-i-cut-coding-agent-costs-with-model-harness-routing/) are methodological background, not runtime integrations or authority to override the user's current choices.
+The lead coordinates additional branches. Workers normally finish their own assignments and report dependencies to the lead. If another split is warranted and permitted, define the new owner, scope and checks first. Keep [past observations](experience.md) separate from current instructions.
