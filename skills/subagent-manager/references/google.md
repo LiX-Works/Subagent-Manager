@@ -2,11 +2,9 @@
 
 ## Role and model
 
-Gemini is a specialist option for video understanding and related key-frame analysis. Use it when the user names Gemini or when interpreting video content has a clear benefit for the current task. It is no longer a default candidate for general reading, classification, extraction, drafting, long-corpus analysis, or exact matching. Route routine, mechanical work to Luna Max; use the native-model rules for more demanding work. Other Gemini assignments require an explicit user request and task-appropriate verification.
+Use Gemini only on explicit request. Follow the [external specialist rules](external-agents.md) before sharing any input. Check whether the selected AGY client can actually read the relevant frames, audio or transcript. Keep the original media available to the lead for verification.
 
-Explicitly request `gemini-3.8-flash-high` and `--effort high`. A High setting neither guarantees detailed output nor removes hallucinations. Do not treat a generic CLI option such as `max` or `xhigh` as a supported higher setting for this model without checking the actual model interface. Gemini 3.1 Pro is not an automatic upgrade; select it only for a specific demonstrated benefit or at the user's request.
-
-AGY is an independent CLI environment. It does not automatically share Codex's conversation, Skills, MCP configuration, or search tools. Give it the necessary task context and accessible materials. Its own tool and MCP features must be configured and verified separately; help text alone does not establish runtime capability.
+Select an available model and a supported effort explicitly. The example below uses the wrapper's historical defaults. Check the installed CLI before using them. Report an unsupported combination instead of silently changing the request.
 
 ## Entry point and boundaries
 
@@ -16,15 +14,17 @@ AGY is an independent CLI environment. It does not automatically share Codex's c
 - [invoke-agy.ps1](../scripts/invoke-agy.ps1) accepts a UTF-8 prompt file, workspace, output directory, model, effort, and timeout. It defaults to `plan` with `--sandbox`, and removes optional API-key environment overrides from its child process. These settings and a "read-only" prompt are not proof of filesystem isolation; check the actual workspace, policy, and visible behavior.
 - Choose an authorized project directory or a dedicated task directory according to the assignment. Specify file responsibility and permitted actions. Do not bypass permissions or grant unrelated external-write authority. If original files cannot be protected adequately, provide isolated copies of the required materials.
 
-From the Skill directory, with an existing prompt file and workspace:
+From the Skill directory, point to an existing UTF-8 prompt and an approved workspace outside the public checkout. For example, in PowerShell 7, set `$task` to a private task directory and run a local argument check.
 
 ```powershell
-pwsh -NoProfile -File './scripts/invoke-agy.ps1' -PromptFile 'C:/work/video-review/prompt.txt' -Workspace 'C:/work/video-review/work' -OutputDirectory 'C:/work/video-review/result' -Model 'gemini-3.8-flash-high' -Effort high -DryRun
+./scripts/invoke-agy.ps1 -PromptFile (Join-Path $task 'prompt.txt') `
+    -Workspace (Join-Path $task 'work') -OutputDirectory (Join-Path $task 'result') `
+    -Model 'gemini-3.8-flash-high' -Effort high -DryRun
 ```
 
 Remove `-DryRun` to execute an authorized task. The output directory must be new or empty; existing results are not overwritten. The default timeout is 180 seconds; adjust `-TimeoutSeconds` to the task rather than imposing one universal limit. The wrapper limits prompt length to its Windows argument budget, so put substantial evidence in accessible files and use precise paths instead of an oversized inline prompt. Inspect generated code before executing it.
 
-The wrapper saves the final reply and visible usage metadata, not raw stderr, internal reasoning, or a complete tool audit. Successful process execution is not acceptance of the answer. For authorized editing, `-Mode accept-edits` is available; the lead agent still coordinates file ownership and checks the changes.
+The wrapper saves the final reply and a limited result summary. Keep both private. A summary cannot reconstruct every tool event. Successful process execution is not acceptance of the answer. For authorized editing, `-Mode accept-edits` is available; the lead agent still coordinates file ownership and checks the changes.
 
 The public wrapper has no fixed proxy address. When `-ProxyUri` is omitted, it inherits the process's existing network environment; an empty value does not clear an inherited proxy. To select a proxy explicitly, supply a currently authorized HTTP(S) address without embedded credentials. This override applies only to the child process; do not modify the system proxy, `PATH`, Python, or existing routing configuration. A previously successful route is not guaranteed to work now. If service-region access fails, preserve the actual error; an IP site's location is not proof of Google's acceptance. Check the current CLI help when behavior or version changes.
 
@@ -87,7 +87,7 @@ The lead agent checks consequential details against the media or other original 
 
 The October 2026 local test confirmed direct reading of an approximately 22-second MP4 through AGY 1.3.2 using `gemini-3.8-flash-high` and High effort. Its main interpretation was useful, but it omitted a `Working...` interval and misstated some numbers and time anchors. Requested 2 fps was not confirmed. This establishes a working media-read path and task-specific accuracy limits, not complete video-analysis reliability.
 
-Earlier six-question and writing trials remain historical observations: some answers, code checks, and structural suggestions were useful, while proof presentation, overstated rules, and editorial claims needed correction. They did not validate long-corpus exact matching, broad tool use, or superior writing ability. Those general-purpose roles are no longer the default Gemini assignment. User observations about errors motivate this routing choice; do not turn them into an unsupported universal hallucination rate or assume the web app, AGY, and direct API behave identically.
+Treat these observations as evidence from one short trial. Recheck changes in the client and distinguish its controls from those available in other products.
 
 References checked in October 2026:
 

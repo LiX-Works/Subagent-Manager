@@ -1,11 +1,11 @@
 ---
 name: subagent-manager
-description: Coordinate Codex subagents and external CLI specialists, choose models and context handoffs, assign file ownership, resume interrupted delegated work, verify deliverables, and monitor Grok usage. Use for delegated research, material processing, coding, video analysis, and delegation-rule maintenance when coordination improves the task.
+description: Coordinate Codex subagents and external CLI specialists, choose models and context handoffs, assign file ownership, resume interrupted delegated work, verify deliverables, and manage optional specialist handoffs. Use for delegated research, material processing, coding, video analysis, and delegation-rule maintenance when coordination improves the task.
 ---
 
 # Subagent Manager
 
-**Rule version: `2026-10-14.1`**
+**Rule version: `2026-12-26.1`**
 
 When using this Skill in a new user turn, or resuming after interruption or context compaction, check only its current version header against the version last fully loaded in this conversation. A match with usable instructions needs no full reread; do not check before every tool call. If the version differs, is unknown, or needed rules are no longer available, read this file in full and the references needed for the active task to refresh Skill rules, then retain the loaded version in the working context. Preserve user decisions, evidence, completed work, and artifacts.
 
@@ -26,10 +26,10 @@ The reference profile uses GPT-6.1 Sol Ultra for the lead. Adapt model choices t
 | GPT-6.1 Sol | Independent complex analysis, implementation, substantive verification, and review | Prefer `fork_turns: "all"` when the intended configuration matches the lead; [native models](references/native-models.md) |
 | GPT-6 Luna | Routine extraction, organization, statistics, code location, bounded edits, and readily checked work | Usually `max`, with explicit model/effort and a sufficient `none` handoff; [native models](references/native-models.md) |
 | GPT-6 Astra | Selective expert consultation, independent review, difficult execution, or useful cross-model comparison | Primarily `max`, `xhigh` when appropriate; sufficient `none` context when independent selection requires it; [delegation](references/delegation.md) |
-| Gemini through Antigravity CLI (AGY) | Video and related frame analysis when requested or when visual understanding materially helps a video task | `gemini-3.8-flash-high` with `high`; [video workflow](references/google.md) |
-| Grok CLI | Useful search enhancement, particularly original X posts, threads, competing claims, and timely research | Proactive, focused research is encouraged; [Grok](references/grok.md) and [usage monitoring](references/grok-budget.md) |
+| Gemini through Antigravity CLI (AGY) | Explicitly requested media analysis | [Video workflow](references/google.md) |
+| Grok CLI | Explicitly requested research into original posts and public sources | [Source checks](references/grok.md) |
 
-Luna replaces Gemini's former routine text-processing role. Ordinary drafting, classification, and long-text matching do not independently trigger Gemini. Outside video/frame specialization, use Gemini only when the user explicitly requests it. Expert Consultation is a responsibility, not a special vendor tool mode or automatic model upgrade. Astra is selective, not a routine requirement. Suitable difficult work may go directly to a capable delegate without first making a smaller model fail.
+Start with native capabilities. Follow [external specialist boundaries](references/external-agents.md) before sending anything to a separate provider. Keep routine reading, classification and drafting with the lead or a suitable native worker. A difficult task can go directly to a capable delegate.
 
 ## Model and context selection
 
@@ -57,6 +57,6 @@ Luna replaces Gemini's former routine text-processing role. Ordinary drafting, c
 
 Use only authorized free or subscription-included capacity. Do not enable metered APIs, overage, automatic recharge, credential copying, or account rotation to bypass limits. Report missing tools or dependencies with the affected stage and minimum preparation while independent authorized work continues.
 
-Grok research remains encouraged when useful. Observed daily consumption strictly above 30% of the full weekly allowance triggers an advisory reminder, not a pause or approval gate. Query around five substantive research units, adjusted to the actual work. Preserve the existing Asia/Shanghai ledger boundary and storage; see [grok-budget.md](references/grok-budget.md). Do not infer subscription capacity from API prices or raw token totals.
+Skip automatic quota monitoring. The [optional usage ledger](references/grok-budget.md) is available if explicitly requested. An actual service rejection still affects availability.
 
 Load only the reference needed for the selected route. Use [experience.md](references/experience.md) for validation boundaries and reusable observations. Record new experience only within an authorized task location, without changing global memory or unrelated Skills. Historical entries are not current policy. When available, use the companion `agent-search-booster` skill for search acquisition and its GitHub access guidance; otherwise use available authorized tools. Do not duplicate its tool catalog here.

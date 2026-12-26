@@ -12,3 +12,12 @@ Typora_Hook_Log.txt
 outputs/
 results/
 grok-quota/
+
+# Keep local handoffs, provider output and diagnostic captures private.
+result.json
+answer.txt
+prompt.txt
+*.har
+*.jsonl
+*.local.*
+.auth/

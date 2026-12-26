@@ -30,7 +30,7 @@ if ($ProxyUri) {
     $parsedProxy = [Uri]$ProxyUri
     if ($parsedProxy.Scheme -notin @('http','https') -or $parsedProxy.UserInfo) { throw 'Use an HTTP(S) proxy URL without credentials.' }
 }
-$summary = [ordered]@{requested_model=$Model;requested_effort=$Effort;mode=$Mode;workspace=$workPath;output_directory=$outputPath;timeout_seconds=$TimeoutSeconds;explicit_proxy=[bool]$ProxyUri}
+$summary = [ordered]@{requested_model=$Model;requested_effort=$Effort;mode=$Mode;timeout_seconds=$TimeoutSeconds;explicit_proxy=[bool]$ProxyUri}
 if ($DryRun) { $summary | ConvertTo-Json; return }
 New-Item -ItemType Directory -Path $outputPath -Force | Out-Null
 $psi = [Diagnostics.ProcessStartInfo]::new()
@@ -48,7 +48,7 @@ if($ProxyUri){
 }
 $timer=[Diagnostics.Stopwatch]::StartNew()
 $proc=[Diagnostics.Process]::new();$proc.StartInfo=$psi
-$didTimeout=$false;$exitCode=$null;$response=$null;$usage=$null;$providerStatus=$null;$parseOk=$false;$stderrChars=0
+$didTimeout=$false;$exitCode=$null;$response=$null;$providerStatus=$null;$parseOk=$false;$stderrChars=0
 try {
     [void]$proc.Start()
     $stdoutTask=$proc.StandardOutput.ReadToEndAsync();$stderrTask=$proc.StandardError.ReadToEndAsync()
@@ -61,16 +61,18 @@ try {
         $raw=$stdoutTask.Result;$stderrChars=$stderrTask.Result.Length
         try {
             $obj=ConvertFrom-Json -InputObject $raw -ErrorAction Stop
-            $response=$obj.response;$usage=$obj.usage;$providerStatus=$obj.status
+            $response=$obj.response
+            # Never copy arbitrary provider fields, usage payloads or error text into the summary.
+            $providerStatus=if($obj.status -is [string] -and $obj.status -ceq 'SUCCESS'){'SUCCESS'}else{'UNCONFIRMED'}
             $parseOk=$response -is [string]
         } catch { $parseOk=$false }
     }
 } finally { $proc.Dispose() }
 $summary.wall_seconds=[Math]::Round($timer.Elapsed.TotalSeconds,2)
 $summary.exit_code=$exitCode;$summary.timed_out=$didTimeout;$summary.provider_status=$providerStatus
-$summary.parsed_response=$parseOk;$summary.stderr_characters=$stderrChars;$summary.usage=$usage
+$summary.parsed_response=$parseOk;$summary.stderr_characters=$stderrChars
 $summary.success=(!$didTimeout -and $exitCode -eq 0 -and $parseOk -and $providerStatus -eq 'SUCCESS')
 $summary | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $outputPath 'result.json') -Encoding utf8
 if($parseOk){[IO.File]::WriteAllText((Join-Path $outputPath 'answer.txt'),$response,[Text.UTF8Encoding]::new($false))}
 $summary | ConvertTo-Json -Depth 12
-if(!$summary.success){throw 'AGY task did not pass execution checks; inspect non-sensitive result.json. No automatic retry or account switch was attempted.'}
+if(!$summary.success){throw 'AGY task did not pass execution checks; inspect result.json locally. No automatic retry or account switch was attempted.'}

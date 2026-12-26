@@ -10,7 +10,7 @@ Updated 2026-10-12. The reference profile uses GPT-6.1 Sol Ultra for the lead. T
 | Independent complex analysis, implementation, substantive source verification, and review | `gpt-6.1-sol` | Prefer `all` when the lead has the intended model and effort; usual inheritance is Sol Ultra |
 | Selective expert consultation, difficult comparison, independent review, or specialist execution with concrete expected value | `gpt-6-astra` | Primarily `max`, `xhigh` where appropriate; usually `none` plus sufficient background under current override constraints |
 
-These are defaults, not quotas or a mandatory escalation sequence. Luna takes Gemini's former routine text role. Gemini is now a video/frame specialist or an explicitly requested alternative; see [google.md](google.md). Do not select Astra solely because a task is important or named Expert Consultation. Suitable difficult assignments can go directly to Sol or Astra without another model failing first.
+These are defaults, not quotas or a mandatory escalation sequence. Luna takes Gemini's former routine text role. Gemini is available only on explicit request, including for video and frame analysis; see [google.md](google.md). Do not select Astra solely because a task is important or named Expert Consultation. Suitable difficult assignments can go directly to Sol or Astra without another model failing first.
 
 ## Full-history inheritance
 

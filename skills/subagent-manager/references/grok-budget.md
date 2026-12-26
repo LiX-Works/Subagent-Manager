@@ -1,12 +1,8 @@
-# Encouraging Grok Use, Quota Checks, and Reminders
+# Optional Grok usage reminders
 
-Updated 2026-10-06. Strongly encourage proactive Grok use for search enhancement whenever it is expected to help the task; goal-directed, sustained queries are allowed. Use one reminder threshold for quota. It is not a task interruption or dispatch approval condition.
+Leave this workflow off unless the user requests monitoring or has explicitly enabled it. It does not select a provider or authorize account access. For actual research follow [Grok](grok.md) and the [external specialist rules](external-agents.md).
 
-## Invocation Principles
-
-Use Grok's strengths in original X posts, threads, important replies, timelines, differing views, and counterexamples. Valuable ordinary web research, timely information, and dispute checking are also appropriate; there is no need to wait for other search channels to fail. Choose scope, model, and reasoning tier for the task. Do not reduce necessary research because the reminder threshold has not yet been reached or has already been reached. Continue targeted searching when an important gap remains; wrap up when new material is mostly repetitive. Do not create work to consume quota.
-
-Use only free or subscription-included quota that has been authorized. Do not enable pay-per-use APIs, overage spending, automatic recharge, or account rotation. A quota check may itself use a small amount of subscription quota; zero usage is not a requirement.
+The included ledger accepts observations supplied by the operator. The threshold, day boundary and cadence below describe one configurable example. Keep the ledger outside any public checkout. Never include account identifiers, raw usage screens, credentials or billing details in prompts, reports or commits.
 
 ## Daily 30%: Reminder Only, No Interruption
 
@@ -15,7 +11,7 @@ The accounting basis remains **the portion of the full weekly allowance consumed
 - When observed consumption for the day is **strictly greater than 30%**, give one reminder after the current bounded research step wraps up, stating observed usage and actual remaining quota/reset time when trustworthy data is available.
 - After the reminder, continue current research and future dispatches within the already authorized scope. Do not wait for confirmation, forcibly kill the current CLI, or automatically lower the model or reasoning tier.
 - Do not repeat the reminder on the same day just because usage remains above 30%. Add an update only for substantial new consumption, a real quota-state change, or when the user asks.
-- The old 1/7, 1.5/7, and 2/7 tiers and the default of “no new Grok dispatches” are canceled. Exactly 30% does not trigger a reminder for usage “above” the threshold.
+- Exactly 30 percentage points does not trigger a reminder. The script returns the current state on each read. The operator handles duplicate reminders.
 
 If the account is actually exhausted, authentication fails, or a service hard limit prevents a request, handle it as a real failure of the current path. This is an operating condition, separate from the local reminder threshold. Do not switch to paid usage or bypass account limits to keep calling.
 
@@ -55,8 +51,10 @@ Subtract the latest remaining-percentage value from the same-period baseline rem
 
 The public script defaults to %LOCALAPPDATA%/subagent-manager/grok-quota/ on Windows, or ~/.local/share/subagent-manager/grok-quota/ when LOCALAPPDATA is absent. If an installation already uses another ledger directory, preserve it by passing --state-dir; do not silently start a second ledger or migrate existing data. Record only a non-sensitive account label such as 1, reset period, time, source, and percentage; do not store email, tokens, or billing text:
 
-    $skillRoot = 'C:/path/to/skills/subagent-manager'
-    python "$skillRoot/scripts/quota-ledger.py" record --account 1 --remaining 82 --period 'Verified reset-period ID' --source 'user-/usage'
-    python "$skillRoot/scripts/quota-ledger.py" status --account 1
+```powershell
+# Run from the installed skill directory. Supply a private directory and verified observations.
+python ./scripts/quota-ledger.py record --state-dir $stateDir --account 1 --remaining $remaining --period $period
+python ./scripts/quota-ledger.py status --state-dir $stateDir --account 1
+```
 
 When there is no trustworthy snapshot, label it unknown; do not infer account percentages from session tokens or dollars. Partial sampling may underestimate daily consumption, so say that the reminder reflects “observed” usage and do not imply false precision.
