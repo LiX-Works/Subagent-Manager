@@ -20,49 +20,15 @@ For an independent judgment, choose a fresh context and omit the lead's preferre
 
 For example, while the lead reviews a proposed algorithm, a worker can examine test failures and return a minimal failing input. A separate reviewer can later evaluate the original specification without seeing the proposed fix. A single error message already in view rarely justifies a handoff.
 
-## Supply sufficient context
+## Handoff and ownership
 
-Scale the message to the assignment, without a compulsory form or word count. Include details that affect the result:
-
-- The original user goal, current phase, confirmed decisions, and specific question or work to resolve.
-- Necessary source paths or excerpts, actual failures, and verifiable evidence. Distinguish observed facts, assumptions, and the lead's proposal.
-- Relevant methods already tried, their outcomes, and reasons for rejecting alternatives, especially for a consultation without shared history.
-- File/module ownership, applicable authorization, the expected result, and meaningful completion criteria.
-
-A short factual check may need only a few sentences. A major judgment may need substantial original phase material. Let the delegate read necessary files instead of copying an entire project, but do not replace essential evidence with only a summary of the lead's view. Do not provide or request hidden chain-of-thought; encrypted reasoning is not an ordinary handoff document.
-
-`none` removes parent conversation history, not instructions, tools, environment information, or filesystem permissions. `all` supplies available history at creation and still needs a concrete assignment. Numeric history limits are optional only where the interface supports them with the intended model selection; a large number does not establish complete historical coverage.
-
-When key context is missing, the delegate should read assigned materials first and then describe the remaining gap to the lead. The lead resolves ordinary clarification. Coordinate a material scope expansion before acting; the lead takes genuinely new authorization or consequential user choices to the user.
-
-## Shared files and live sessions
-
-Agents may share a working directory and immediately see each other's edits. Task names do not reserve files, and a textual read-only request is not an operating-system sandbox.
-
-Assign non-overlapping files/modules before concurrent editing. The lead observes the same ownership. Independent output files can share a project; reconcile them before updating a shared database or final document. Serialize edits to genuinely shared files. Use a copy or worktree when isolation materially helps, not universally. Give each live application session one operator.
-
-Keep work within the user's task and existing authorization. External CLIs have separately configured contexts and integrations; identify their directory and execution restrictions rather than assuming the native agent environment. Textual scope, plan mode, or a sandbox label does not prove a specific file restriction is enforced.
-
-For routine replacement, prefer an in-place patch or complete file replacement over separate deletion and recreation calls. If interrupted, inspect resulting files and restore a missing reference from its preserved backup before resuming. This does not authorize cleanup of unrelated files.
-
-## Follow-ups and acceptance
-
-Use `send_message` to provide information without starting a new turn. Use `followup_task` for additional work under the active interface's behavior. Explain new evidence, changed requirements, and prior results to preserve. Reuse a delegate for related work; start a new one when a genuinely independent view or distinct configuration helps. Use unique names and inspect uncertain outcomes before recreating tasks.
-
-A follow-up should not automatically replay completed writes or regenerate the entire result. State completed and unfinished portions clearly. Notifications or turn completion are not acceptance of the whole assignment. Waiting for updates is not a task deadline.
-
-Accept results through relevant artifacts, sources, coverage, or behavior. Avoid repeating every specialist step, fixed review counts, or automatic final reviewers. Preserve important conditions and uncertainty when integrating results. Resolve disagreements using sources or focused checks rather than model reputation or intuition.
-
-If many steps repeatedly need consultation, consider handing over the difficult portion end to end. Narrow failed work, add missing context, or take over when useful. Do not silently change the user's lead model or retry indefinitely.
+- Give each writer a non-overlapping file or module, including the lead. Serialize updates to shared manifests, databases, workbooks and final drafts. Use isolated copies or worktrees if outputs would otherwise collide.
+- Give one operator control of each live app or browser session. Confirm tool access before transferring control. See [context and handoff](context-handoff.md) for sufficient briefs and a transfer procedure.
+- Keep accepted work on follow-up. The lead checks the least certain assumption that could change the outcome. Resolve disagreements by aligning source versions, definitions, units and conditions before seeking another opinion. Track [acceptance and repair](execution-management.md#accept-or-repair) across all branches.
 
 ## Resume interrupted work
 
-Use observable current state; the interruption cause need not be known. First reconcile current requirements, existing outputs, and whether the previous delegate can continue. If unclear, make a minimal status check or bounded follow-up using the available interface before treating it as unavailable or finished.
-
-- **Can continue:** prefer the same delegate and its available context. If still running, do not create a duplicate worker. Supply only necessary updates and unfinished work; fill demonstrated context gaps without rebuilding the whole handoff. Accept saved completed work before requesting more.
-- **Cannot continue:** preserve accessible messages, processing records, and artifacts. Separate completed, not yet integrated, unfinished, and uncertain portions. Recover from existing records, then give a replacement or the lead only the remaining work, necessary background, current Skill paths/versions, output locations, and explicit file ownership. Missing records stay unknown; do not invent progress or rerun verified completed work.
-
-Retained history does not prove runtime availability; a successful call does not prove complete context retention. For long work, reuse an existing checkpoint where useful, identify authoritative current state, and mark obsolete state as superseded. Keep recovery records proportional: no mandatory new log, full transcript copy, or file duplication for every pause.
+Confirm the last accepted artifact and each owner's state before continuing. See [interruption recovery](execution-management.md#resume-interrupted-work) for running, idle, unavailable and uncertain branches.
 
 ## Further delegation
 

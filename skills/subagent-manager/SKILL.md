@@ -5,7 +5,7 @@ description: Plan substantial Codex tasks, decide when to delegate, brief native
 
 # Subagent Manager
 
-**Rule version: `2026-12-26.2`**
+**Rule version: `2026-12-26.3`**
 
 When using this skill on a new turn, after a pause or after context compaction, check the version once. Reuse matching instructions still in context. Reload changed or missing instructions and the relevant references. Preserve user decisions and verified progress. Bump this marker when operative rules change.
 
@@ -36,10 +36,14 @@ Use one native model across roles by default. The reference profile selects **GP
 - Respect the configured service tier. Never enable a faster or billable tier on someone else's behalf without authorization. Check [native settings](references/native-models.md) for inheritance, strict Fast preferences and unavailable combinations.
 - Prefer native tools. Use [external specialists](references/external-agents.md) only on explicit request. Skip automatic usage monitoring. Keep accounts, credentials and billing unchanged.
 
-## Supervise and accept
+## Hand off and supervise
 
-Use [handoff and recovery guidance](references/delegation.md#supply-sufficient-context) to brief each worker. Give writers disjoint scope, including the lead. One operator controls each live session. Reuse a suitable owner for follow-ups and supply corrections that arrived after the assignment began.
+- Reuse a suitable owner for continuing work. For a fresh judgment, give neutral evidence without suggesting the answer. State the goal, inputs, exclusions, ownership, deliverable and checks. See [context and handoff](references/context-handoff.md).
+- Give writers non-overlapping scope, including the lead. Serialize changes to shared artifacts. A single operator owns each live application session. Check capabilities before transferring control.
+- Advance independent work and relay corrections. Follow [execution management](references/execution-management.md) for waiting, cancellation and recovery. After a pause, reconcile saved work and pending effects before resuming unfinished tasks.
 
-After an interruption, check saved results, running work and pending effects. Resume only the missing parts. The lead verifies scope, source evidence, actual artifacts and important behavior. Resolve disagreements with an original passage or a focused reproduction. Report specific gaps instead of treating an agent's completion message as proof.
+## Accept the outcome
+
+The lead checks coverage against the latest request, inspects artifacts and verifies consequential claims. Resolve disagreements with original evidence or a focused reproduction. Repair omissions or report specific gaps. A completion message or consensus alone cannot establish correctness.
 
 For essential source failures, try authorized routes and return acquisition gaps to the lead. Missing access cannot establish that evidence is absent. See [experience](references/experience.md) for dated observations and their limits.
