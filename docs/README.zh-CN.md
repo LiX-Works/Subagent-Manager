@@ -1,37 +1,30 @@
-<img src="assets/subagent-manager-overview.png" alt="主 Agent 通过完整历史分叉与 Sol 子代理协作，向 Astra 请求专家咨询和独立复核，以精简任务说明把常规工作并行交给 Luna Max，并可调用可选的 Gemini 和 Grok。" width="1600">
+# Subagent Manager
 
-# subagent-manager
+[English](README.md) · **简体中文**
 
-[English](README.md) | **简体中文**
+Subagent Manager 是一个 Codex Skill，帮助主代理判断**哪些工作值得委派、该交接哪些材料、怎样核验结果**。小任务由主代理直接处理。需要单独梳理大量材料，或希望有人独立判断时，再交给子代理。主代理负责最后的结论。
 
-Subagent Manager 是一个 Skill，让 Codex 带领一组 AI 子代理协同工作：由它判断哪些工作值得委派，为每一部分选择合适的模型，交接它需要的上下文，并在成果进入最终答案前逐一核对。
+我把日常使用 Codex 的协作方法整理成了这个 Skill，尤其适合需要同时查论文、读代码、核对数据的研究任务。
 
-- **并行推进，主 Agent 专注核心。** 大量阅读、数据提取和常规修改在各自的上下文中进行，主 Agent 专心做核心分析。
-- **每项工作配合适的模型。** Sol 承担繁重的执行，Astra 负责专家咨询和独立复核，Luna Max 承担常规工作；需要时还可以接入 Gemini 分析视频、Grok 调研 X 和网页。
-- **交接带着真正的上下文。** 每个子代理都会拿到目标、资料、负责的文件和验收方式，并按任务需要继承完整的项目历史，或拿到一份精简的任务说明。
-- **每份成果都经过核对。** 主 Agent 根据原始资料或测试核对交回的成果后才会使用；多个模型结论一致，不算证据。
+## 主代理如何分工
 
-本项目主要面向 Codex，整理自支撑我日常工作的工作流。首页提供中英文版本；Skill 和详细参考文档使用英文，Agent 仍按你的语言偏好回复。
+- **让主线保持清晰。** 子代理可以通读长篇论文或排查测试日志，带回与问题直接相关的段落或失败记录，标明具体位置。
+- **让复核者独立判断。** 把原始证据、约束和反例交给复核者，先不透露主代理倾向的结论。
+- **核验结果。** 主代理回到原文、数据或可复现的测试，核对关键判断。两个代理意见相左时，先找能区分两种解释的证据。
+- **避免相互覆盖。** 同一份文件一次只交给一个代理修改。互不依赖的任务可以并行，涉及同一份报告或数据表的改动按顺序进行。
+- **中断后接着做。** 先核对已保存的成果，确认上次操作是否已经生效。保留核验通过的部分，尽量由原来的子代理继续完成余下的工作。
 
-## 更新亮点
+## 子任务需要多高的思考强度？
 
-- **更完整的上下文交接。** 通过 `fork_turns: "all"`，Sol 子代理直接继承完整对话；独立咨询拿到的是原始材料，而不只是一段简短摘要。
-- **始终使用最新规则。** Skill 带有版本号。Agent 每次收到新请求、以及从中断中恢复时，都会核对版本，规则一有变化就重新读取。
-- **中断后接着做。** 遇到中断或上下文压缩，主 Agent 会复用还能继续的子代理，保留已完成的成果，只重新分派剩下的部分。
+这套配置保留你选择的主代理模型，原生子代理默认使用 **GPT-6.3 Astra**。每项任务的思考强度取决于其中最难的判断。
 
-## 模型分工
-
-6.1 Sol Ultra 这样的强主 Agent 能独立完成很多工作；当独立上下文、并行推进或另一个视角值得花时间准备交接和验收时，它才会委派。可用的模型和思考强度以你的 Codex 环境和账户为准。
-
-| 子代理 | 职责 |
+| 思考强度 | 任务示例 |
 |---|---|
-| **GPT-6.1 Sol** | 复杂分析、实现与实质审查，通常继承主 Agent 的完整历史 |
-| **GPT-6 Astra** | 专家咨询、独立复核与困难任务执行，有具体理由预期额外收益时使用 |
-| **GPT-6 Luna Max** | 标准明确的常规提取、代码定位、小改动与检查 |
-| **Gemini 3.8 Flash High** *(可选，通过 AGY CLI)* | 视频理解与相关帧分析，交回证据和时间位置 |
-| **Grok CLI** *(可选)* | X 原帖与讨论串，以及网页调研与核验；单日消耗超过周额度的 30% 时提醒 |
+| `medium` | 按固定规则导出指定列，逐行与原始数据核对。 |
+| `xhigh` | 实现算法、分析数据，或判断文献是否支持某个具体论断。这是常用的默认档。 |
+| `max` | 核对存在争议的推导，或审查可能改变主要结论的假设。 |
 
-思考档位、交接规则和中断恢复的具体步骤，见 [模型选择](../skills/subagent-manager/references/native-models.md) 和 [任务交接](../skills/subagent-manager/references/delegation.md)。
+你可以根据可用模型[调整配置和思考强度](customization.md)。Skill 沿用当前速度设置，Fast 模式可选。
 
 ## 开始使用
 
@@ -52,14 +45,12 @@ Subagent Manager 是一个 Skill，让 Codex 带领一组 AI 子代理协同工�
 
 ## 可选扩展
 
-Skill 提供的是工作规则，不负责安装工具或取得模型权限。模型或接口不可用时，Codex 会说明情况，并选择可行的路径。
+核心流程只需 Codex 内置的子代理。只有在你明确要求使用外部工具、并允许向它提供相应材料时，才会调用。
 
-| 扩展 | 用途 | 环境要求 |
-|---|---|---|
-| [AGY / Gemini](../skills/subagent-manager/references/google.md) | 分析视频与相关帧，将证据交回主 Agent | 已安装并登录 AGY CLI；包装脚本需要 PowerShell 7 |
-| [Grok](../skills/subagent-manager/references/grok.md) | 检索原帖、社群讨论与网页资料 | 已安装并登录 Grok CLI，有免费或订阅额度；本工作流只使用已授权的自带额度 |
-| [Grok 用量规则](../skills/subagent-manager/references/grok-budget.md) | 每组研究单元后查看用量；单日消耗超过周额度的 30% 时提醒 | 默认每 5 个有效研究单元检查一次；快照账本需要 Python 3 |
-| [Windows 代理模块](windows-proxy/README.md) | 为单次 CLI 调用设置进程级代理 | 直连网络无需使用；需要时填入本机客户端的 HTTP(S) 或 Mixed 端口 |
+- [通过 AGY 使用 Gemini](../skills/subagent-manager/references/google.md) 分析视频和关键帧。配套脚本需要 PowerShell 7。
+- [Grok CLI](../skills/subagent-manager/references/grok.md) 可用于追溯原帖和讨论串。[用量提醒](../skills/subagent-manager/references/grok-budget.md) 默认关闭。
+
+外部客户端需要分别配置并登录。也可选用 [Windows 代理脚本](windows-proxy/README.md) 为单次命令设置代理。
 
 ## 适配与文档索引
 
@@ -74,3 +65,12 @@ Skill 提供的是工作规则，不负责安装工具或取得模型权限。�
 | 实践记录与规则演进背景 | [经验记录](../skills/subagent-manager/references/experience.md) |
 
 可以单独使用，也可以搭配 [agent-search-booster](https://github.com/LiX-Works/agent-search-booster) 做多源检索。版本更新见 [Releases](https://github.com/LiX-Works/subagent-manager/releases)，基于 [MIT 许可证](../LICENSE) 开源。
+
+<details>
+<summary>早期多模型分工示意图</summary>
+
+下图记录了早期按角色分配不同模型的方案。当前默认配置见上文。
+
+<img src="assets/subagent-manager-overview.png" alt="早期配置由 Sol 担任主代理，Astra 参与复核，Luna 并行执行任务，还可按需接入 Gemini 和 Grok。" width="1600">
+
+</details>

@@ -1,37 +1,30 @@
-<img src="assets/subagent-manager-overview.png" alt="The lead agent works with a Sol delegate through full-history forks, consults Astra for expert advice and independent review, sends focused briefs to parallel Luna Max workers, and can call optional Gemini and Grok specialists." width="1600">
+# Subagent Manager
 
-# subagent-manager
+**English** · [简体中文](README.zh-CN.md)
 
-**English** | [简体中文](README.zh-CN.md)
+Subagent Manager is a Codex skill for deciding **when to delegate, what context to share and how to check the result**. The lead agent keeps responsibility for the final answer. It can handle a small task directly or bring in subagents for work that benefits from a separate context or an independent judgment.
 
-Subagent Manager is a Skill that lets Codex lead a team of AI subagents. As the lead, it decides what is worth delegating, picks the right model for each piece, hands over the context it needs, and checks every result before it becomes part of the answer.
+I built this skill around the way I use Codex in my daily work, especially when a research question spans papers, code and data.
 
-- **Parallel work, focused lead.** Long reading, data extraction, and routine edits run in their own contexts while the lead stays on the core analysis.
-- **The right model for each job.** Sol takes on heavy execution, Astra gives expert consultation and independent review, and Luna Max takes routine work off the lead's plate. Gemini for video and Grok for X and web research plug in when you need them.
-- **Handoffs that carry real context.** Every delegate gets the goal, the materials, the files it owns, and how its result will be checked, with either the full project history or a focused brief.
-- **Every result is checked.** The lead verifies returned work against sources or tests before using it. Agreement between models does not count as proof.
+## How the lead divides the work
 
-Built mainly for Codex, from the workflow that underpins my daily work. This README is available in English and Chinese; the Skill and its reference guides are in English. The agent replies in your preferred language.
+- **Keep the main question in view.** A subagent can work through a long paper or a test log and return the few passages or failures that matter, with exact locations.
+- **Get an independent judgment.** Give a reviewer the original evidence, constraints and counterexamples. Leave out the lead’s preferred conclusion so the reviewer can form its own.
+- **Verify the result.** The lead checks key claims against the cited passage, the underlying data or a reproducible test. When two agents disagree, it looks for evidence that can settle the question.
+- **Coordinate edits.** Give each file one writer at a time. Independent tasks can run in parallel, while changes to a shared report or dataset happen in sequence.
+- **Resume after an interruption.** Check saved outputs and pending actions first. Keep verified work, reconnect with available subagents and pick up only what remains.
 
-## What's new
+## How much reasoning does a task need?
 
-- **Fuller context handoffs.** With `fork_turns: "all"`, a Sol delegate inherits the whole conversation, and independent consultations receive the original material rather than a short summary.
-- **Always the latest rules.** The Skill carries a version number. The agent checks it at each new turn and after an interruption, and rereads the rules whenever they change.
-- **Picks up after interruptions.** After an interruption or context compaction, the lead reuses delegates that can continue, keeps finished work, and reassigns only what is left.
+The included configuration keeps your chosen lead model and uses **GPT-6.3 Astra** for native subagents. The lead chooses reasoning effort according to the hardest decision in each assignment.
 
-## Model roles
-
-A strong lead such as 6.1 Sol Ultra handles a lot on its own; it delegates when a separate context, parallel progress, or a second view is worth the time spent briefing and checking. Available models and effort levels depend on your Codex setup and account.
-
-| Delegate | Role |
+| Effort | Example assignment |
 |---|---|
-| **GPT-6.1 Sol** | Complex analysis, implementation, and substantive review, usually with the lead's full history |
-| **GPT-6 Astra** | Expert consultation, independent review, and difficult execution, when there is a concrete reason to expect added value |
-| **GPT-6 Luna Max** | Routine extraction, code location, small edits, and checks with clear criteria |
-| **Gemini 3.8 Flash High** *(optional, via AGY CLI)* | Video understanding and related frame analysis, returning evidence and timestamps |
-| **Grok CLI** *(optional)* | X posts and threads, plus web research and verification; a reminder appears when daily use passes 30% of the weekly allowance |
+| `medium` | Export a fixed set of columns and check every row against the source. |
+| `xhigh` | Implement a method, analyze data or judge whether a paper supports a specific claim. This is the usual starting point. |
+| `max` | Resolve a disputed derivation or review an assumption that could change the main conclusion. |
 
-Effort levels, handoff rules, and recovery steps are in [model selection](../skills/subagent-manager/references/native-models.md) and [task handoffs](../skills/subagent-manager/references/delegation.md).
+You can [adapt the model and effort levels](customization.md) to your setup. The skill keeps your current service tier. Fast mode is optional.
 
 ## Getting started
 
@@ -53,14 +46,12 @@ The main agent should continue the core analysis and handle final review.
 
 ## Optional integrations
 
-The Skill supplies working rules; it does not install tools or grant model access. When a model or interface is unavailable, Codex reports it and takes a workable path.
+Codex’s built-in subagents are enough for the core workflow. External tools run only when you explicitly request them and authorize the material they can receive.
 
-| Extension | Purpose | Requirements |
-|---|---|---|
-| [AGY / Gemini](../skills/subagent-manager/references/google.md) | Analyze video and related frames, returning evidence to the lead | AGY CLI installed and signed in; PowerShell 7 for the wrapper script |
-| [Grok](../skills/subagent-manager/references/grok.md) | Investigate original posts, discussions, and web sources | Grok CLI installed and signed in, with free or subscription usage; this workflow uses only included, authorized usage |
-| [Grok usage rules](../skills/subagent-manager/references/grok-budget.md) | Check usage after grouped research units; remind above 30% daily use of the weekly allowance | Checks every 5 substantive research units by default; Python 3 for the snapshot ledger |
-| [Windows proxy module](windows-proxy/README.md) | Set a process-level proxy for a single CLI call | Not needed on a direct connection; otherwise supply your client's HTTP(S) or Mixed port |
+- [Gemini via AGY](../skills/subagent-manager/references/google.md) can inspect video and individual frames. The supplied wrapper requires PowerShell 7.
+- [Grok CLI](../skills/subagent-manager/references/grok.md) can trace original posts and discussions. [Usage reminders](../skills/subagent-manager/references/grok-budget.md) are off by default.
+
+Each client needs its own setup and sign-in. A [Windows proxy helper](windows-proxy/README.md) is available for individual CLI calls.
 
 ## Adapting and documentation
 
@@ -75,3 +66,12 @@ Adjust model tiers, effort levels, and Grok budgets to your own access, tools, a
 | Practical notes and the background of revisions | [Experience notes](../skills/subagent-manager/references/experience.md) |
 
 Use it on its own or with [agent-search-booster](https://github.com/LiX-Works/agent-search-booster) for multi-source research. See [Releases](https://github.com/LiX-Works/subagent-manager/releases) for updates. Released under the [MIT license](../LICENSE).
+
+<details>
+<summary>Earlier multi-model setup (diagram)</summary>
+
+This diagram shows an earlier configuration that assigned different models to different roles. The current defaults are listed above.
+
+<img src="assets/subagent-manager-overview.png" alt="Earlier configuration with a Sol lead, Astra reviewers, parallel Luna workers and optional Gemini and Grok tools." width="1600">
+
+</details>

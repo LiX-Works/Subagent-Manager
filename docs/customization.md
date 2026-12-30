@@ -1,6 +1,6 @@
 # Customize Subagent Manager
 
-The overview illustrates an earlier multi-model setup. The installed [skill](../skills/subagent-manager/SKILL.md) and its [native model guide](../skills/subagent-manager/references/native-models.md) define the current behavior. Copy the entire `skills/subagent-manager/` directory to a supported skills location. Keep your deployment choices in one place and compare them when updating.
+The archived diagram in the README illustrates an earlier multi-model setup. The installed [skill](../skills/subagent-manager/SKILL.md) and its [native model guide](../skills/subagent-manager/references/native-models.md) define the current behavior. Copy the entire `skills/subagent-manager/` directory to a supported skills location. Keep your deployment choices in one place and compare them when updating.
 
 ## Choose a native profile
 
