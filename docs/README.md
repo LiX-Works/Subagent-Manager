@@ -2,17 +2,33 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Subagent Manager is a Codex skill for deciding **when to delegate, what context to share and how to check the result**. The lead agent keeps responsibility for the final answer. It can handle a small task directly or bring in subagents for work that benefits from a separate context or an independent judgment.
+Subagent Manager is a Codex skill that helps the lead agent decide **when to delegate, what context to share and how to verify the result**. The lead handles small tasks directly. It brings in subagents when parallel work, a separate context or an independent judgment would help.
 
 I built this skill around the way I use Codex in my daily work, especially when a research question spans papers, code and data.
 
-## How the lead divides the work
+## What can the experiment actually tell us?
 
-- **Keep the main question in view.** A subagent can work through a long paper or a test log and return the few passages or failures that matter, with exact locations.
-- **Get an independent judgment.** Give a reviewer the original evidence, constraints and counterexamples. Leave out the lead’s preferred conclusion so the reviewer can form its own.
-- **Verify the result.** The lead checks key claims against the cited passage, the underlying data or a reproducible test. When two agents disagree, it looks for evidence that can settle the question.
-- **Coordinate edits.** Give each file one writer at a time. Independent tasks can run in parallel, while changes to a shared report or dataset happen in sequence.
-- **Resume after an interruption.** Check saved outputs and pending actions first. Keep verified work, reconnect with available subagents and pick up only what remains.
+Imagine a draft claims that a coating increased a sensor’s signal by 20%. The arithmetic checks out. Then a subagent looking through the lab notes finds a detail missing from the draft.
+
+| Measurement | Signal | Instrument |
+|---|---:|---|
+| Before coating | 10 mV | A |
+| After coating | 12 mV | B |
+
+The lead gives a second subagent the measurements and protocol, leaving out the draft’s conclusion. The reviewer considers the evidence independently. **Can these two readings isolate the effect of the coating?**
+
+The lead checks the instrument IDs against the original notes and revises the claim.
+
+> The measured signal rose from 10 to 12 mV. The instrument also changed, so these readings alone cannot establish how much of the increase came from the coating.
+
+The reviewer can suggest a control, such as repeating both measurements on the same instrument under matched conditions. The [scientific verification guide](../skills/subagent-manager/references/scientific-verification.md) covers similar checks for citations, simulations, code and figures.
+
+## How the lead coordinates work
+
+- **Hand off the evidence.** A subagent can read a long document or test log in its own context and return the relevant passages with exact locations. For an independent assessment, the lead supplies the original evidence and counterexamples without suggesting an answer.
+- **Decide what can run together.** Independent checks can overlap. Each shared file has one writer at a time. A review can wait until the evidence is ready.
+- **Check the result.** The lead verifies key claims against sources, data or a reproducible test. If two agents disagree, it looks for evidence that could settle the question.
+- **Resume only unfinished work.** After an interruption, the lead checks saved outputs and pending actions, keeps verified work and reconnects with available subagents.
 
 ## How much reasoning does a task need?
 
