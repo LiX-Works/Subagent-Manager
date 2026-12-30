@@ -6,6 +6,11 @@ Subagent Manager is a Codex skill that helps the lead agent decide **when to del
 
 I built this skill around the way I use Codex in my daily work, especially when a research question spans papers, code and data.
 
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/workflow-compact.png">
+  <img src="assets/workflow.png" alt="The lead assigns tasks, requests independent review when useful and checks the evidence returned by subagents. Independent tasks can run in parallel. After a pause, only unfinished work resumes." width="1440">
+</picture>
+
 ## What can the experiment actually tell us?
 
 Suppose you’re checking a manuscript against a set of lab notebooks. The draft says a coating increased a sensor’s signal by 20%. The arithmetic checks out. A subagent tracing the readings back to the notebooks spots a detail missing from the draft.

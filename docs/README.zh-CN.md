@@ -6,6 +6,11 @@ Subagent Manager 是一个 Codex Skill，帮助主代理判断**哪些工作值�
 
 我把日常使用 Codex 的协作方法整理成了这个 Skill，尤其适合需要同时查论文、读代码、核对数据的研究任务。
 
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/workflow.zh-CN-compact.png">
+  <img src="assets/workflow.zh-CN.png" alt="主代理分配任务，必要时请子代理独立复核，再核验子代理交回的证据。相互独立的任务可以并行，中断后只继续未完成的工作。" width="1440">
+</picture>
+
 ## 这组实验数据能说明什么？
 
 假设你正在对照一批实验记录核查论文。初稿里写着“涂层使传感器信号提高了 20%”。百分比算得没错。一个子代理在整理实验记录时，发现初稿漏掉了一个细节。
